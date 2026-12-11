@@ -6,13 +6,16 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Тайный Санта FFB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Marck+Script&display=swap" rel="stylesheet">
 <script>try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("jsr");document.documentElement.classList.add("gate")}catch(e){}</script>
 <style>
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+::selection{background:transparent}
+
 :root{--bg:#150f3a;--ink:#fff;--mut:rgba(255,255,255,.76);--red:#e4093b;--red2:#ff6f8d;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--gold:#ffd27a;--green:#2fb26f}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg);overflow-x:hidden;max-width:100%;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -260,9 +263,9 @@ html.gate #intro{display:flex}
 </div>
 <section class="sec rv" id="card">
   <h2><b>Кому ты даришь?</b> Узнаешь тут.</h2>
-  <p class="sub">Открой свою личную ссылку, и здесь появится имя того, кого ты порадуешь.</p>
   <div class="card">
     <div id="res" class="reci hidden">
+      <div id="knowbox" class="hidden"><button id="know" class="pill red" type="button"><span>Узнать</span><span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
       <div id="rin" class="rin hidden">
         <p class="lbl" id="rlbl"></p>
         <div class="beltwrap">
@@ -318,18 +321,6 @@ h1 b{font-weight:900;font-stretch:125%;color:#fff}
 .stats span{display:block;margin-top:6px;color:var(--mut);font-size:14px;line-height:1.35}
 .drift{display:block;width:100%;height:auto;margin:48px 0 0}
 </style>
-<section class="hero rv" style="margin-top:64px">
-  <h1><b>Тебе уже готовят подарок.</b> Угадаешь кто?</h1>
-  <p class="lead">Ты тайно даришь подарок одному коллеге, а кто-то из команды дарит подарок тебе. Кто твой Санта, узнаем только 29 декабря.</p>
-  <p class="note">Подарок <b>не дороже 27 €</b> вместе с доставкой. Можно цифровой.</p>
-  <p class="cd" id="cdn"></p>
-  <a class="pill red" href="#rules">Правила игры <span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-</section>
-<div class="stats rv">
-  <div><b>1 мин</b><span>чтобы узнать, кому дарить</span></div>
-  <div><b>≤ 27 €</b><span>вместе с доставкой</span></div>
-  <div><b>29 дек</b><span>онлайн, 30 минут</span></div>
-</div>
 
 <style>
 .sec{margin-top:64px}
@@ -373,14 +364,13 @@ h1 b{font-weight:900;font-stretch:125%;color:#fff}
 </style>
 <section class="sec rv" id="rules">
   <h2><b>Правила игры.</b> Простые.</h2>
-  <p class="sub">Прочитай, это займет минуту.</p>
+  <p class="sub"><b style="color:#fff">Играют все.</b> Участвует вся команда, и у каждого подарка есть свой хозяин. Прочитай правила, это займет минуту.</p>
   <ol class="rl">
     <li><i>1</i><div><h3>Это тайна</h3><p>Ты даришь подарок одному коллеге, а кто-то дарит тебе. Кто твой Санта, никто не знает до 29 декабря. Не рассказывай, кому ты даришь.</p></div></li>
     <li><i>2</i><div><h3>Бюджет</h3><p>Не дороже <b>27 €</b> вместе с доставкой. Подарок каждый покупает сам.</p></div></li>
     <li><i>3</i><div><h3>Можно цифровой</h3><p>Подарочная карта, подписка, сертификат или онлайн-курс. Из любой страны и без почты.</p></div></li>
     <li><i>4</i><div><h3>Выбирай с душой</h3><p>Дари то, что порадовало бы тебя самого: сладости, кофе или чай, книга, игра, красивая мелочь для дома. Важно внимание, а не цена.</p></div></li>
   </ol>
-  <a class="pill red" href="#card">Узнать, кому дарю <span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </section>
 
 <style>
@@ -452,6 +442,8 @@ h1 b{font-weight:900;font-stretch:125%;color:#fff}
 .ti.act::before{background:var(--red);border-color:#fff;box-shadow:0 0 0 6px rgba(228,9,59,.3);animation:tw 1.6s ease-in-out infinite}
 .ti .n{color:var(--gold);font-weight:800;font-stretch:112%;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .ti.done .n{color:#6fd9a0}
+.ti.done h3{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.55);opacity:.6}
+.ti.done p{opacity:.6}
 .ti h3{margin:3px 0 4px;font-size:21px;line-height:1.2;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
 .ti p{margin:0;color:var(--mut);font-size:16px}
 </style>
@@ -460,16 +452,16 @@ h1 b{font-weight:900;font-stretch:125%;color:#fff}
   <p class="sub">Все как в нашей работе: принят, собран, отправлен, доставлен.</p>
   <div class="card">
     <ol class="tl" id="tl">
-      <li class="ti" data-d="2026-12-12"><div class="n">Заказ принят / 12 декабря</div><h3>Узнай, кому дарить</h3><p>Тебе придет личная ссылка в Битриксе. Откроешь, потрясешь шар и увидишь имя.</p></li>
-      <li class="ti" data-d="2026-12-21"><div class="n">Отправка / до 21 декабря</div><h3>Купи и отправь подарок</h3><p>До 27 € с доставкой. Цифровой подарок можно отправить до 27 декабря.</p></li>
-      <li class="ti" data-d="2026-12-29"><div class="n">Доставлено / 29 декабря</div><h3>Угадай своего Санту</h3><p>Онлайн-созвон на 30 минут: показываем подарки и гадаем, кто чей Санта. Готовиться не нужно.</p></li>
+      <li class="ti" data-d="2026-12-01"><div class="n">Заказ принят / 12 декабря</div><h3>Узнай, кому дарить</h3><p>Тебе придет личная ссылка в Битриксе. Откроешь, потрясешь шар и увидишь имя.</p></li>
+      <li class="ti" data-d="2026-12-21"><div class="n">Отправка / до 21 декабря</div><h3>Купи и отправь подарок</h3><p>До 27 € с доставкой. Цифровой подарок можно отправить до 27 декабря.</p><button id="sent" class="pill ghost hidden" type="button" style="max-width:340px;margin-top:16px"><span id="senttxt">Я отправил(а) подарок</span></button></li>
+      <li class="ti" data-d="2026-12-29"><div class="n">Доставлено / 29 декабря, 14:00 по Таллину</div><h3>Угадай своего Санту</h3><p>Онлайн-созвон на 30 минут, в 14:00 по Таллину: показываем подарки и гадаем, кто чей Санта. Готовиться не нужно.</p></li>
     </ol>
   </div>
 </section>
 
 
 <svg class="drift" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L0 22 Q40 4 90 20 T190 18 T290 20 T400 14 L400 40Z" fill="rgba(255,255,255,.08)"/><path d="M0 40 L0 30 Q60 18 120 30 T250 28 T400 30 L400 40Z" fill="rgba(255,255,255,.07)"/></svg>
-<section class="sec rv" id="world" style="margin-top:28px">
+<section class="sec rv" id="world">
   <h2><b>Команда по всему миру.</b> Подарки тоже.</h2>
   <p class="sub">Мы в разных странах, но подарок найдет тебя где угодно. Санта уже развозит подарки.</p>
   <div class="card map">
@@ -507,8 +499,6 @@ h1 b{font-weight:900;font-stretch:125%;color:#fff}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
 </style>
 <section class="sec team rv" id="team">
-  <h2><b>Играют все.</b></h2>
-  <p class="sub">Участвует вся команда, и у каждого подарка есть свой хозяин.</p>
   <div id="teamBox"></div>
 </section>
 
@@ -516,7 +506,7 @@ h1 b{font-weight:900;font-stretch:125%;color:#fff}
 
 </div>
 <script>
-var D={"p": [{"s": "nGfce/YQw6ErtxBYnhY0/g==", "iv": "c3PPeuTcBchjvVno", "c": "6xMFcR+pQ3NFVTN/i9EfC+kGkNosCO6h930PKoXEi2L3snKu0pM/isixXolapGMKoFHuyVHaUXE4ZfeB4J0FYebvWRs2RX0zDJPpY7Sv3O4sWCSDlN1Jy1eZvqKSZktRe5wtGZuAft3/UMLmFOAzidnbmoIOjA=="}, {"s": "I2gy3IyelIQIOKCpsiC9Ew==", "iv": "ubTXQHJJGDYVqxiQ", "c": "eUqGb4ajFtHwqVaUJBwCUEebavDJVEDlzEz90WvJ3f59iQzUbR0e2CUm6dVXkSIRhXu8ZDIz0+TMaiePV6n/JT8//lIuNo433KKDwUW+Ids2fkf9faQMaa7fxud0/INQscIEm1nxa4ySf+XYQE/KGA=="}, {"s": "IxZVOsToInNI2tzrqEXk7w==", "iv": "uDKMCa+l1sFvGfg7", "c": "xPBsnkeOJh9wRUhlllwOugBz5/EwfitGi4y6gBGOt4+6IkySEZ4T2m2JYAmkhadeIQBDiLufxJ+ZwAl4nJ9cdSsYG1dFRJy56rNEP58993FcofeamkkCIGFPldth3a49jIN6ujGNTVf5AGeCxaCNbMcI30a8inJh0SnYIjEAo4cDTwDG3+0="}, {"s": "F/OOKkVBkRRkPVteyEmzJA==", "iv": "haerKFRcUQNL1m1w", "c": "AepdbGtFrjmkFOsqp2XmdYchYiAqnzzt2dWCfPKgDrWf2YBpk7gPrkBYfVmenWSN9nGpfbmP8AT7n10OdPu4izoPv7xZAfBrpv8gJnCs35zY3A/H4jDUTBnTOkPDO1bRUKHrukqXntzqdP+XS9DlapRH"}, {"s": "krYdtC5Oa2yI/5NCvQYMdg==", "iv": "Ae9YcurK30t4Bmpd", "c": "/EW8toIgKUeFu63+qYoOh3wYwH53oyMHqoWwdMRPhta9zrJtzsvifn+AfiOr0xgown72SxEo1JZes9LNrIfXJ+6Jr7b38xfrxg88uRK9Kg2c77EYjeIDB8nwj3JpEjNXRUhxbm+UbDQqoKsXYcAE3w=="}, {"s": "gQUK1aLelx2YsifjZ+LBRg==", "iv": "JI6QbNsPOAP0u09e", "c": "pr4DTRV8icm42MAg1YPqN7BAMSdDpiUi1WutrRtIcpUzX6l3BHB3q2PD5JgE98t+ZLhw4VfsCzKKqunj6mwVavYyj44G8+BNEhtF2llIljkJTSRL7qa673JZ/sH0+2tCtnf4g/ewXfrQG4VzIl1hNlp6Zhmx/bslmgNBnso="}, {"s": "FNNICunTH6zsw2g9v0advQ==", "iv": "6hSuQXVJk95zRycr", "c": "HfJJEElDpMWah6ucUdTr3kQgSDPcKhnSe4O//KGhIvlanYh8xRdHcRe/a4oJVkkimvqKn4baFswm8i8gZHS2zcRr7m152WmMYisPKDxu4PafOB1pEA6XOK1jf0AbLowA8/uYOGf8PN5EZrc="}, {"s": "2L/wjMpyQJW4Ph5hvN1vWg==", "iv": "+Hwx1H2PjaGHvRvd", "c": "5WBPIof0VU8OVyuQcf1P8lifHGvQPU2U2vHJQUHX8QUvrZcXo+5mrz3KyE8sX8HewIE2xTEHfjpiM4I8Uy5S7imWsFG3qzqf9F4ohRxrptdvpXrbX/hb1Slhih51TaCFzv9jn755yIpaBgd60uh9qA=="}, {"s": "XBW1uy2cLXQu+Sb/ZhwpqQ==", "iv": "YAYybnwPA8WplN7q", "c": "7hFISJVKDkQgq1yiLk8+GUP9Bba/c59dZeicYghvY2fVH7VYxCGV0HvtVC1psJ8IUnaUVeE0mJUiB9xB5F8XgyC5DVCyPv5N+zQqpobK66LRh7A0/o8ThyBZm5efYwk2CH0O9JXOlXXU"}, {"s": "JxX/+zk5aniXkA8KFtX5DA==", "iv": "LQpduMuWmJu9UcjS", "c": "qNNdzvINxoemg8SlB0qm6QTXuBBPv9/YbtaHMnrQhRK+XMn5VA9e913SZqPYGjURpUPGZrxUStcVGu1uYDlb+8y79+w3N5c1XUKui3oeZEQH62QlUtKHZPmyKkAq/arXHVX4vxzN3rjiguHMMYcMNwVFs23Seqp4EdvR7FYH"}, {"s": "Lwd4tbT+Cy86yeQQspX9ug==", "iv": "ToAo9iD5VlH3bxhY", "c": "9Eqkj8c/F353SrRUIncpGjg7jZyvre+CCw6fAcOjbUop1PxsiRjYBeb8mKYbAuM+xXhHXfKNvvKBFuwMxxhLEoLMx4uE9LqudrokaujaXkAsi06N5f7u1Wl1+KQ94sXgCzsHlcgugVxTW6A4"}, {"s": "k8U0zWi5PFcy0X5VKbE5Rg==", "iv": "pj0LO2iNVLPc6FO8", "c": "Swe8BdN/xMPYpw8KD9GqFebEaDiG2IPzRn4ElzZjTqNI06ru1MyisXni5B4E0+XzIQpJdrsZxRKWv++vYTyzcWdYHwZZWJezLpMHp5lKTJ81v2vdhds/z1i4gL3+5ZMnZA=="}, {"s": "JXtfBWPP8lz57AWxPeMCzg==", "iv": "H8IK725I5xb3LsPq", "c": "QmSlfFTmHWgelFpWe1DxxXa4vb1znN2Fc3S94MUMb1U9xWepQmCJC1KJQ6HsAKwnrLQyEDPxlAPmO3vyPM8XKavVqhiVcLDqAADjbS+smSc5Z1bkyQAoWdUTbarB67kOu/7/PAGF5qH9MGV4WAvwj0n8L3nS5kOFmNx7tA=="}, {"s": "+qJ4dEjTm2JXbb4GLxxwsw==", "iv": "vJ4sZ1QTLwKuPDSz", "c": "BSOSYcrQUXRWdlGSkabmce8dpeDrNzeup2Raui4Y0QOFsDbSHWCiJeVsrQm71D9nd7z9hJg0WqA10WTS0JcqGsOSWEfvI7JEwhzJIwYmFoEDlmH3wg2mbaxCH3RxJD8AiZGfL5LArSL1XSaAz6qhamaU86QjQR5X"}, {"s": "nokS5y0MJbqmP3thDnYuKQ==", "iv": "c3WXjyML9ic2025l", "c": "WF8kVgcjuWy9KYF5zVBDReIHJ5cyYyhVxlODzY3aaSZdTSeUymnKCt8acIdRjJGQgpylOgKrCMVgJ2PaUyGoYT7Z80h2yo32Ra1QVAvlMS0JqVEOMnJm/FcwQeH4PNMdoS8s4zjQEJ73AlZQnxE="}, {"s": "Gtlc1w6DDSqIo7E4mo9svw==", "iv": "NzO8S0e89cuaBL5b", "c": "yN509idtJxKWzPJnW+M1i4YROb0AZd6ArxSgj18urSR8XfGArUjnbJsvIeSBtCm+DCi6SBdc4p0qrRi6CKPXzHVi2lzUQK7sEB+2qIORljDxpCBPxq/1Rs5SGjWxVtw4IUkvJuYn0JK1de0+IYmnCnzLVQu2xQ9cc8afxU1pbGyDYg=="}, {"s": "X4iB9uDaADf6NbsPWPBRtA==", "iv": "jDg9pNibfhuD91Sp", "c": "ZrGWi3ZCxOjzQBsfYwdofQbJ+Sn8MFylRxeOdwQm9mRwz+7pyNITELYLRmyATU+UjoOXTovg5u/4iEbcg/xBgNBzUdU5i9FUMRHNC5Sls/5IErrpsnzPGwEYT61dpeS0c60aKX5upoJcEUqZPWlAsPGZt1HSQKvq0J8+8Bv6iC7I5A=="}, {"s": "lWXoxuyykvDWd8ymgrUSqQ==", "iv": "Tmue5NjIdJKnlOAl", "c": "Nv6vQQ/GAcDn8D7M4g4rbYPbJFbYt6i9TrlSYr9CZ9xcIvw1XpZFSFZviIUpdkCmstGe9H5S2i4tT/i5a6lNiigC+Gp/vYw9tJPLLRdCOccDx43iN2Ip3VuS0lDheyyWM9QkBW8rByhC2YVP8tWTAxoi9zn27hCSvVHqBSAN2b8zZg=="}, {"s": "mVOYiV72vvNmnyqT5oAPuA==", "iv": "c8o1+7xdLDjx9Z0S", "c": "p2+jA0SWbhYVb3gpZzUHC+g3mN+7TGLWjc8JqwL5WHC4FL2KOXk5S1mteoGD5kbsSQTMq+uCQJDLxcJSRhdcP0E14yr9KFyaIgzU1ZpYUoGucnPJCxEGNSHEwsZ5bTN1fktN00xlzVcNhb1OtgOoba7uAZYZBS70KxGUMA=="}, {"s": "v3hyQbyRadCSYO2hYJtnZg==", "iv": "iezB7K6KJawRHaxk", "c": "tN5dMTDBX4IX9my0lGuboyUVHSAp6lQxDU+qUG5PGIlwnZYC/TSV2xVjCTFxp6VZUkJrTni71j87f9OwubKqpVjkuss4oCsB928ViM+6bb6AZzMNau/NAKXGSDq65B8XRZa0jpunqqjqhc8SSrpMedGEyQWQwA=="}, {"s": "eg+99S2E4NPV1BEW9/FFnw==", "iv": "6FtvNb9wYsUlK6pj", "c": "Be8qR7O9IXLOX7O9ayV5eRvWBbjPmu9f0HoasPmW2kjD92mXda3/pUXU+kfhM68KuxR4rFyl1Djs6oyvsiubh28qCj7CxXAf8nxu7QFbHYrtUR6/RaBDN4pHVIXF1zJEJR1JE/1lfml+EUdiwOQ4vMfXQGI9xw=="}, {"s": "qZDH9v/w2MTnUlfDwpHIrg==", "iv": "eHMTq2t6p4NaFkWX", "c": "0+i6JqR6n0IIQu12EbhjI5Yq8UEMx0TLXur/L18A1BqEHtPFADcu7UDFSWpwRbeqkS0C93dFwhkhg4lRzO0yBn/Lsh7QJH6YilhkdfdFV20n7HDaIncXl/i2y21ehwzh3hAK1dOXZYdRKGe20UgEnZcitm8bs/ITL+fmm3inkU0="}, {"s": "SPKJWMnctMId3hbzOuX1+w==", "iv": "/XsWnhir6+tTFRto", "c": "394LzFJlBJMeB3HVlbeQO+tRIJ8GzkGF6dLXDGULXMnv7YwT6bgPJIgbOU7E3m2nPiPZ4v22PzKErjqveYrEvMN2dvH/EhJyusDgpCQQNi3CdgY3nPkNXCUFF27aikm1bqYJSxO4Ma+CgQ/gTvZPPKSgI/QA3fSW0zY="}, {"s": "NS5wPsQmUgi1SKr2eLlP+g==", "iv": "yIa7A6Y1I0Rks3e2", "c": "TMEdoF0ORlYe+608Q9UIBMuHvI1Em83L9sUCDmOLUd7PNhvUjeThx4ijD/vCLPTlXJyJPyoDBtc2PYmpgxettZGKx7xToz2m7NKXebZ4C3DbAVkVqYO3gZLcf7iDVaIdQuJbJH9oOxT7JbEQak2DBx+ySmBlWP0p9hLKt/d1VWFRlAc1"}], "it": 300000, "n": 24};
+var D={"p": [{"s": "pnIcFRFaS/t8OqDUk0a1vA==", "iv": "du57YOi6NZyAZA8I", "c": "yx9X7/Zmj8VOSSl3MLBNqMxqFuU+LE+Em5VzomCvWbyP2mcUS3u/XFRdEaGd/8Ji8OZ7w1tI6/YF+X9YtunxSeHd18CpklWTWb5+Ff0U5U251ZVUvSzai7ogVIc6iUmC4qPxksHx2FpnOElzUOkInbzoVq+WRw=="}, {"s": "2Npbe4xsqqv9GekE1LqkKw==", "iv": "MNnM5Y4NnVmI3eJX", "c": "lwvMiUXgWcNNY5v/CWtvzefidE1gna1iDa11S8HvHxzMwXbbgxnAk8VEL6/ghZ3UGOMRNuTYTxG6UO7Hzurz75XYo0YtWmT+tjgKtRUZxfdyBiE+VNB5lXfslFAPTijHOXQ8Vv3L+qofy4djggIkIQ=="}, {"s": "9ngOVQJmtqb9f1XMJ58HcA==", "iv": "ZLZpc+wH3G/hHXU6", "c": "earpwS+pP8orBEmsn7BsbbiPyCBfnRjoiFg9wqHNystVCyKPxQUOBfLypGP1iG1AI4VoXACCrHdoUwsWzSVJl5llESpS4xf0RzzB+fRMyjGqJTbGQf7vHkv9nkvS3aLZQtheGnmn2+LcxCLxDLFg55f/bsaFfmC66KbC0PBm8CkMO8FCgq8="}, {"s": "OpKtV2kCDq0xiAp1s0h3Fw==", "iv": "qRw5ykyKliBtsGlX", "c": "zVm4mf1SOghDsRLfWdpeySE3tuJOsg9q2ftoX9ZRbx7v/bmBECa7SBRzXwaRLZax2nmsYRNqQKpGFCZnrfFR9jNUnb8ARxyYVzTLpRAszcQBAvSoog4EepaT8bcC5yuMWWCAzu1Z86ZRm9flUuTf5JJK"}, {"s": "hIqXPvF5se0GNhFJSTxQGA==", "iv": "8N9/fwDYkJHIPsGs", "c": "eXOuZgwXYZELDJI93x0vYvZuvHpKJZjjvTMCM4rs6nMpjb1PtBl6qkC4n/RQoHKqGUkAFrZ49jI8O8KGB9thXfW6xSRrVqErejcaluK6URlAErJL34BY0vO4hBIylA0JkglhCgbysBhVQ5uZqIILFg=="}, {"s": "oF3ZhDHXAGDremliZyerrQ==", "iv": "1lUVdVM/RZyl1gLW", "c": "SELoduueVDyw0cpxk1LkBhdOjlRhrlTG43al7PF7tBCO/feUdsar5+ZkG72Xsnt8vfEJQDQp6pVdX0UQ1nKEl4PX8z+SCEBJ7GEZXV4TeiaUpecWI/sKL1VvXezmv/yEHtcvUFbq/7TYU90jV00ska48NKSgQ5QN829v80s="}, {"s": "pcgkVGscI5onobAz2y70pQ==", "iv": "j0qySamCFvbGvrqJ", "c": "sMXDAgFH9loY1/gfx+BsXucflWOqTU/WsKUNrQVAkP/TFP9i1tfTSnCgzWnudBOQXqPNCxg56RpZ5RjRFWQ33s5cuEBRdhCEmFlfNGuyTzWiaRHEtZb4YEjINSFk08lgKEM2dMwhJfgVnG4="}, {"s": "CRsIcIgi1qekIrNN6TQv9w==", "iv": "Y5S14C5/gfpfrehZ", "c": "orrzdQQKI7+1tznUejZyRCjdzhZNRChT4SaHlbS4580pWu7ZOhSn5LJEmCQh6E/EMl0VvFLJiIzCU7saJLg5uBW1sXBPUjUBYBYjd8MbkQAkeXqPQPI0RmHQ4vf0iIDE5oYe2ZC8f8kYQh0dphlXxg=="}, {"s": "Q/BWWQYdNG09Z5SKB8GXAg==", "iv": "jCDjzpyf8Me6WRNI", "c": "v7L2P/SdZTdJ248AMzlzGZAlGv2HSIi6YSQtfD3aMWtIiB4x6QGQ19yXWzO3L0fjliI7iDoYXa/lDUrWC+h4PJ7tkMVEMXqUyc93udSqtPeNoa0I6QjLwSA18fSmEZGY7YJ7CIxFb73s"}, {"s": "IMVDliyya6FTxRyMiHUXzQ==", "iv": "jZUOSfccKicHF7FK", "c": "hmvumjdhoFUFdAXCAJX2wudo/Sc6xYDHHNx4/GhSPsb73rl27behovPG9/jZSAnKWa+5Np4hDCgRlEG/aYkGTJ3kXAqeOQi0/pU52EeiFOqJeLzRkUStJBEDs/TraxTAkcb24Qvzh/DvNdKdCzC5KfZ42Hwuq1LMt/qp9AbK"}, {"s": "EDCCR1lBft3Apm1bxZYZZg==", "iv": "eUFOTapX+vCYiLUr", "c": "55J8nW5rMg2ztM+kei7IGJ9J2Rl8el5V6YdOIsHLMsKBLG0WXkWiIKWZB0OGkt1gj0XKcKJF6b27mPw4+nErOQLBEX0DBZp7tmiDyoBfFSY+KjbfDUHPzTFRD8dRxrmJewNhGUpQ+40iwoX7"}, {"s": "sDPPxZUOoYfF/2l9gJYOzw==", "iv": "eDkKmtjYS6VOcREV", "c": "XDqrBZjGlBtx5D44gpEvw52PjFpQk7aQvyt7js3x51oBU4UEzaRe+8+IzJv/FF1gtACfYN5NR+mcVVOFK08F6wrrf55WM7HyI+ICaU9wkEAg2WA4loJ7ZGQFFiIUVNKZhA=="}, {"s": "Dvf5152t7FUvLiA1WGQtGA==", "iv": "Pdtot5A//Zf0C2b+", "c": "xJJAnQj/G2eQzfH1Ncqhah9AR3v7gNzuAI8XSVwagAbo1P6A3c5CGYT4YkXJFEZOuGuQ4Ycda3VayvUvU7LsgkcXXQQrx3Mb5sAePX/YslqLrB5urN855sHY0lmsaWnsbfwNTnrN9TiL+IdV7BoBg8kXKaxgDJotuPLDVg=="}, {"s": "SxdJbgUA20o+wqKl14oPCw==", "iv": "Msp8jeHeyf7oJ9rG", "c": "gWeugprk3M1+C1iVlnio36A8hpRJQllsRij0VXj5MdbniXYwMqOtRUWMb1ePb5lryuBxwxY+65Q2h3FqfntXo5un93UGxNKksyPrla4r+GZseowGYHosK0Gl7hK9altwZVYhSEROR5LT02QneDkEQJB2U6mDY7LR"}, {"s": "ORI+Jv8cxMSB+frak6zCyw==", "iv": "RGlzaN1lXyhdLbz+", "c": "xNXrfVackNP8sZS/aKPWyVqd6p0wMOBEAwGv2/MV3dA0yPRpMjyAUo9rcuvmjZWCuw2GWGIrXCmI0F1G1bxAZLr7ODSkotp6VgBnlx2zLWHdUm4iaFmFdo9I/Ad5qBEthxCUOocuEqTWx5j2x/I="}, {"s": "M7u2MORJbxh9gqTBHjfXOQ==", "iv": "E34+6FPU935Ozj/Z", "c": "kDHMY/Kdecgv2fxaYi5V1I7u+lDx7M6pPr/jhQIXhLpayctcl/cyTQG7q0vkOANNh9/NK+q3sLImJAN5R5EpT+Fj3MWwagtfnQv4ESYz3mxks6Og9U3UD2AASWMZUXFg+OxypqCIHw8lRA7rFEjByMkIeF+WpKADjUFzis64w0MoeA=="}, {"s": "cqiWQAWDxsjS+TgNOIdTjg==", "iv": "saqWYIDvOmbxqDYa", "c": "/xjqLJDHq8jmBz4O6mRZsaXMWN+1ovLFeUKD7/+b3UBGfdNTBKIcHV9sv8KzXC8DFld1G9VCcGRssxDRUbkDoolx0exEaK4Z+My7BRnFruovFRrkaQm3jzpnGiU4tzpJxwE/kLNUgRfcxoCugxLXD5DFq1aJP7Sgt9FE7iAw+vv33A=="}, {"s": "x2TbJ2ojfEkCa2VMKpUeGg==", "iv": "kwEYT/Qyv1kKh/2p", "c": "JFsFTReS62YyhtPv1UT+qLXwKCt9cFVfmFe9ATT9PribLS64nl2HV50LRKRO7O096GT4t01f4sNXIOI0eiJmB9rCYZkMxHfYreCQADchKexlEg/l34I0qw3zOPJCWxxXTQ6uzi+VVvdzE5yY/mbhVmWEoDDFj8/rD+xP91xGGCVaag=="}, {"s": "jmQH3+3XuA6/MF1j6r6OUA==", "iv": "K1vMb/JkI2eCicvX", "c": "rWGUFJXGR6I6O4sCu/fPuRAs8S+i5osRRoq0lbkyHGp1OkuzAXlpDpc08TJnxmWH1P7sqE53MmFLIanYbtEbC6ght3n5bmZ2FNXmYrrpn9GRJo9OuKj/ZnayzfJbeQGjRr8dSMBgD5lS1AHFgabvRgRnou4w6UNzTONjKQ=="}, {"s": "mFThxnlivEPiTuvofn6EjQ==", "iv": "uCKTghA+MKTkH0Eq", "c": "e663hzfSAadyf4T9OBbEld7YIxRFikNP8KgZIlaQG2qHSrP27PWI1d9Cteu62Ih80d00TzDjXIUlyNdtzSHdAfJw8RK9DIbSMQOrU25/gWe2JSeYbobOOyAct6imXhZXQ01KSfiMyKpN0YEtEHa7lAOCpmf4kQ=="}, {"s": "jnHtQKdrUywLaObWPC6qaA==", "iv": "q+1QL33LygVPnafv", "c": "6rzwF9gY0ZwUSHd/D68DC7aU/G8Fml6y8I7D/y2cKbSFGG/IAoPdfIojpfaAsVER4sQcBRMT/jdbNARKPfZ/bqFUTHfCGoZaE2XA4JkCNxjx6lTv/46ygdXzl3nQUykJWD+XivslrFRi8sWBrQ+/6TccimU8eQ=="}, {"s": "jg5YIdvslaMjy/e7Zb9wGw==", "iv": "XtwV3q1VFWlbt3+R", "c": "j7vikODPS2PAkSY+nlliEwXZMWPByAy5IMgLWCPUBBgM5NbGEBHxLzsqbH+qZg5i2AZRDi+pNJjH89GIiPE2hxsCunc3qGH6clkxdqzAfBj8H/3P7LMC31XZ0ItVsZ42inoqwRn5226Ddkbrsod+zEU41N8DZBfIa7OjIJyWalE="}, {"s": "urIpnjSzEBxXO6kk7FJeTg==", "iv": "/JLX67GnNWsP2m0m", "c": "G78kXwvzQlr62bptGTlHk1ccljGfqPuIrOWUoe5+dqlcfFoFveqmikOMu/gVnRA1RqKkA9jaVXe9QpSvI9pqNZJ5HCQbyeRpcvJ+HXCYGJz8PgHH6jCcHxNibE/fstB5nEgw5Y3fLrPO7H8CKlWPSS2MVjkSsvxMYzk="}, {"s": "XV3Wm7EmIK4lwNv1nXEHcw==", "iv": "+sMbZefkRsIh5muv", "c": "4RujDUSzfTy1HTfd3n65IkyEZJjkouNSi3IvExQksqPKPGdAj/655yyhS6iH1eVi1Fc0c9QyZdKRTRLTPBpg4ErS5b0b0iooygnb+019tOSTSS+dz/pv1/40gD1vCqmneWVl9ya19xtpklUwtJVbEKN3UWFhqc28+39YuPPXuNhdOZee"}], "it": 300000, "n": 24};
 var $=function(i){return document.getElementById(i)};
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function b64(s){var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
@@ -553,7 +543,7 @@ function startReveal(){if(revStarted)return;revStarted=true;if(!document.documen
 if(!document.documentElement.classList.contains("gate"))startReveal();
 
 /* countdown */
-(function(){var el=$("cdn"),n=Math.ceil((new Date(2026,11,29)-new Date())/864e5);
+(function(){var el=$("cdn");if(!el)return;var n=Math.ceil((new Date(2026,11,29)-new Date())/864e5);
  if(n>0)el.textContent="До встречи 29 декабря: "+n+" "+plural(n,"день","дня","дней");
  else if(n===0)el.textContent="Сегодня раскрываем Сант!";else el.classList.add("hidden")})();
 
@@ -609,10 +599,15 @@ var GL={e:0,kick:function(){}};
 var shakeE=0,lastM=null,lastT=0,motionOn=false,entering=false,entered=false;
 var LINK=/^#(\d+)-([A-Za-z0-9]{6,12})$/.test(location.hash||"");
 var RES=null,went=false;
-function revealRes(){var rin=$("rin");$("res").classList.remove("hidden");$("lost").classList.add("hidden");
+var EP="https://script.google.com/macros/s/AKfycbyI1NPxefiEf72sdFCouyq2vLzCR0cw9pXNQlmIq_GWiXIe1RTb7gyQQsdp1fEuea-8/exec",ID=null,FOUND=null;
+function track(a){if(!EP||!ID)return;try{fetch(EP,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({i:ID.i,c:ID.c,a:a})}).catch(function(){})}catch(e){}}
+function revealRes(){var rin=$("rin");$("res").classList.remove("hidden");$("lost").classList.add("hidden");$("knowbox").classList.add("hidden");
   rin.classList.remove("hidden");rin.classList.add("go");if(!RM)setTimeout(function(){confetti($("rwho"),90)},2100)}
+function offerKnow(){$("res").classList.remove("hidden");$("lost").classList.add("hidden");$("knowbox").classList.remove("hidden")}
+$("know").onclick=function(){revealRes();track("know");$("sent").classList.remove("hidden")};
+$("sent").onclick=function(){track("sent");this.disabled=true;$("senttxt").textContent="Отмечено, спасибо!"};
 function maybeGo(){if(!RES||went||!entered)return;var r=$("card").getBoundingClientRect();
-  if(r.top<innerHeight*.8&&r.bottom>innerHeight*.2){went=true;revealRes()}}
+  if(r.top<innerHeight*.8&&r.bottom>innerHeight*.2){went=true;offerKnow()}}
 addEventListener("scroll",maybeGo,{passive:true});
 function enter(){var I=$("intro"),g=$("gl");
   if(!RM){flash();confetti(g,130);setTimeout(function(){g.classList.add("zoom")},900)}
@@ -650,7 +645,7 @@ async function find(code,first){
   var order=[];if(first!=null&&D.p[first])order.push(first);
   for(var i=0;i<D.p.length;i++)if(i!==first)order.push(i);
   for(var k=0;k<order.length;k++){if(k>0)status("Ищу твой подарок... "+k+" из "+order.length);
-    var r=await dec(order[k],code);if(r)return r}
+    var r=await dec(order[k],code);if(r){FOUND=order[k];return r}}
   return null}
 function showRes(r){
   $("rlbl").textContent=r.m?r.m+", ты даришь подарок:":"Ты даришь подарок:";
@@ -667,7 +662,7 @@ async function run(code,first){
   var btn=$("go");btn.disabled=true;$("gotxt").textContent="Проверяю...";status("Ищу твой подарок...");
   var r=await find(code,first);
   btn.disabled=false;$("gotxt").textContent="Открыть подарок";
-  if(r){status("");showRes(r)}else status("Ссылка или код не подошли. Напиши Екатерине, она пришлет новую ссылку.",true)}
+  if(r){status("");ID={i:FOUND,c:code};showRes(r)}else status("Ссылка или код не подошли. Напиши Екатерине, она пришлет новую ссылку.",true)}
 $("go").onclick=function(){run($("code").value.trim().toUpperCase(),null)};
 $("code").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
 (function(){var m=/^#(\d+)-([A-Za-z0-9]{6,12})$/.exec(location.hash||"");
